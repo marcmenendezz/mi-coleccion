@@ -8,3 +8,6 @@ Web estática (GitHub Pages) con los juegos que he jugado. Sin build: `index.htm
 3. Commit y push a `main`: GitHub Pages se actualiza en ~1 minuto.
 
 Preferencias: portadas oficiales (nunca fotos propias), nada de etiquetas físico/digital, títulos en español.
+
+## Fondo
+`bg/bg-1080.mp4` y `bg/bg-720.mp4` (sin audio, bucle) + `bg/poster.jpg`. Origen: «Fantasy Knight Ruined Blade», MoeWalls (crédito en el pie de la página). Se comprimió con ffmpeg (libx264, crf 27-28, 30 fps).
