@@ -140,17 +140,49 @@ footer a{color:var(--mute)}
 .gchip{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--acc) 35%,rgb(255 255 255/.12));background:rgb(0 0 0/.28);border-radius:12px;padding:8px 14px}
 .gchip span{font-size:13px;color:var(--dim);font-weight:600}
 .gchip b{font-size:16px}
-.mine{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:24px;align-items:center;max-width:620px;margin-top:24px;padding:20px 24px;background:rgb(0 0 0/.34);border:1px solid var(--line);border-radius:18px}
+.syn{margin:14px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:var(--mute)}
+.mine{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;width:fit-content;max-width:100%;margin-top:24px;padding:20px 28px 20px 20px;background:rgb(0 0 0/.34);border:1px solid var(--line);border-radius:18px}
+.mc{display:flex;align-items:center;gap:12px}
+.mcb{display:grid;place-items:center;width:58px;height:58px;border-radius:12px;font:700 24px/1 Unbounded,sans-serif;color:#10140f}
+.mcb.good{background:#66cc33}
+.mcb.mid{background:#ffcc33}
+.mcb.bad{background:#ff5a4a}
+.mine .sm2{font:600 15px/1.3 Manrope,sans-serif}
+.mypl{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:24px}
+.mypl b{display:block;font-size:18px}
+.tbar{display:block;width:200px;max-width:100%;height:8px;border-radius:4px;background:rgb(255 255 255/.12);margin-top:8px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--acc)}
+.team{margin-top:24px}
+.tm{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.tm figure{margin:0;width:88px;text-align:center}
+.tm img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 6px 10px rgb(0 0 0/.55))}
+.tm figcaption{font-size:13px;color:var(--mute);margin-top:2px}
+.moment .lbl,.review .lbl{display:block;font:600 13px Manrope,sans-serif;color:var(--dim);margin-bottom:6px}
+.gdet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;margin-top:56px;padding:28px;background:var(--panel);border-radius:18px}
+.gdet.one{grid-template-columns:minmax(0,1fr)}
+.gdet h3{font-size:18px;margin-bottom:18px}
+.drows{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:14px 16px;align-items:center}
+.drow{display:contents}
+.drow>span:first-child{color:var(--mute);font-size:15px}
+.dbar{display:block;height:12px;background:rgb(255 255 255/.07);border-radius:6px;overflow:hidden}
+.dbar i{display:block;height:100%;background:color-mix(in srgb,var(--acc) 50%,rgb(255 255 255/.35));border-radius:0 6px 6px 0}
+.drow.you .dbar i{background:var(--acc)}
+.drow.you>span:first-child{color:var(--ink);font-weight:700}
+.drow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{color:var(--dim);font-size:13px;margin:16px 0 0}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
+.tech dt{color:var(--dim);font-size:13px;font-weight:600}
+.tech dd{margin:3px 0 0;font-weight:600}
 .ring{--p:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),rgb(255 255 255/.1) 0)}
 .ring i{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#0c1515;font:700 28px/1 Unbounded,sans-serif;font-style:normal}
 .ring i small{display:block;font:600 12px Manrope,sans-serif;color:var(--dim);margin-top:2px}
-.mine .lbl{display:block;color:var(--dim);font-size:13px;font-weight:600}
+.ginfo .lbl{display:block;color:var(--dim);font-size:13px;font-weight:600}
 .mine b{font:700 22px/1.25 Unbounded,sans-serif}
 .mmed{display:flex;align-items:center;gap:10px}
 .mmed .medal{position:static;flex:none}
 blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--acc);font-size:18px;line-height:1.6}
 .empty{color:var(--dim);margin:22px 0 0}
-.gsec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;margin-top:56px;padding:28px;background:var(--panel);border-radius:18px;align-items:start}
+.gsec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;margin-top:24px;padding:28px;background:var(--panel);border-radius:18px;align-items:start}
 .gsec.one{grid-template-columns:minmax(0,1fr)}
 .gsec h3{font-size:18px;margin-bottom:16px}
 .gbox img{display:block;height:230px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 16px 30px -14px #000}
@@ -162,7 +194,7 @@ blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--acc);fo
 .gn span{display:block;color:var(--dim);font-size:13px;font-weight:600}
 .gn b{display:block;font-size:16px;line-height:1.25}
 .gn.next{flex-direction:row-reverse;text-align:right}
-@media(max-width:900px){.bars{grid-template-columns:1fr}.saga{grid-template-columns:1fr;gap:14px;padding:20px}.gsec{grid-template-columns:1fr}}
+@media(max-width:900px){.bars{grid-template-columns:1fr}.saga{grid-template-columns:1fr;gap:14px;padding:20px}.gsec,.gdet{grid-template-columns:1fr}}
 @media(max-width:700px){
 .ghero{height:330px}
 .gh-in{padding-bottom:96px}
@@ -170,8 +202,7 @@ blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--acc);fo
 .gmain{grid-template-columns:1fr;gap:8px}
 .gcover{width:min(52vw,230px);margin:-70px auto 0}
 .ginfo{padding-top:14px;text-align:left}
-.mine{grid-template-columns:auto 1fr;gap:16px;padding:16px}
-.mine>div:last-child{grid-column:2}
+.mine{gap:16px 24px;padding:16px;width:auto}
 .ring{width:84px;height:84px}
 .ring i{width:68px;height:68px;font-size:24px}
 }
@@ -186,7 +217,11 @@ blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--acc);fo
 .shelf{gap:14px}
 .shelf .slot{flex-basis:136px}
 .shelf .cap b{font-size:13px}
-.gsec{padding:20px;margin-top:36px}
+.gsec{padding:20px}
+.gdet{padding:20px;margin-top:36px;gap:32px}
+.tech{grid-template-columns:1fr}
+.drows{grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 10px}
+.drow>span:first-child{font-size:14px}
 .gbox img{height:180px}
 .gnav{grid-template-columns:1fr}
 }
@@ -349,6 +384,8 @@ const renderStats = () => {
   const total = games.length, sagas = tally('saga'), genres = tally('genre'), plats = tally('platform');
   const rated = games.filter(g => num(g.rating) !== null);
   const avg = rated.length ? rated.reduce((s, g) => s + g.rating, 0) / rated.length : null;
+  const mcs = games.filter(g => num(g.mc) !== null);
+  const mcAvg = mcs.length ? mcs.reduce((s, g) => s + g.mc, 0) / mcs.length : null;
   const hours = games.reduce((s, g) => s + (num(g.hours) || 0), 0);
   const plat = games.filter(g => g.medal === 'platino').length, full = games.filter(g => g.medal === '100').length, done = games.filter(g => g.medal === 'terminado').length;
   const head = sagas.length >= 2 ? `${sagas[0][0]} y ${sagas[1][0]} suman ${sagas[0][1] + sagas[1][1]} de tus ${total} juegos` : `${total} ${total === 1 ? 'juego jugado' : 'juegos jugados'}`;
@@ -358,7 +395,8 @@ const renderStats = () => {
     [total, 'Juegos', ''],
     [sagas.length, 'Sagas', ''],
     [genres.length, 'Géneros', ''],
-    [avg === null ? '—' : fmt(avg), 'Nota media', rated.length ? `${rated.length} con nota` : 'Aún sin notas'],
+    [avg === null ? '—' : fmt(avg), 'Tu nota media', rated.length ? `${rated.length} con nota` : 'Aún sin notas'],
+    [mcAvg === null ? '—' : Math.round(mcAvg), 'Crítica media', mcs.length ? `Metacritic, ${mcs.length} juegos` : ''],
     [hours ? hours.toLocaleString('es-ES') : '—', 'Horas', hours ? '' : 'Aún sin apuntar'],
     [plat, 'Platinos', [full ? `${full} al 100%` : '', done ? `${done} terminados` : ''].filter(Boolean).join(', ')]
   ];
@@ -389,7 +427,40 @@ const renderStats = () => {
 };
 
 /* página de cada juego: su banner, su logo, su color */
-const chip = (k, v) => `<div class="gchip"><span>${k}</span><b>${v === null || v === undefined || v === '' ? '—' : esc(v)}</b></div>`;
+const chip = (k, v) => v === null || v === undefined || v === '' ? '' : `<div class="gchip"><span>${k}</span><b>${esc(v)}</b></div>`;
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const ym = v => { const m = /^(\d{4})-(\d{2})$/.exec(v || ''); return m && +m[2] >= 1 && +m[2] <= 12 ? `${MONTHS[+m[2] - 1]} ${m[1]}` : (/^\d{4}$/.test(String(v || '')) ? String(v) : ''); };
+const hrs = n => `${fmt(n)} h`;
+const mcClass = n => n >= 75 ? 'good' : n >= 50 ? 'mid' : 'bad';
+const txt = v => typeof v === 'string' ? v.trim() : '';
+const sprite = p => { const n = num(p.dex); return n && n >= 1 && n <= 1025 && Number.isInteger(n) ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png` : ''; };
+const details = g => {
+  const hl = g.hltb && num(g.hltb.main) !== null ? g.hltb : null, h = num(g.hours), cr = g.credits || {};
+  let dur = '';
+  if (hl) {
+    const full = num(hl.full), max = Math.max(hl.main, full || 0, h || 0);
+    const row = (label, v, cls = '', pre = '≈ ') => `<div class="drow ${cls}"><span>${label}</span><span class="dbar"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><b>${pre}${hrs(v)}</b></div>`;
+    dur = `<div><h3>Cuánto dura</h3><div class="drows">${row('Historia principal', hl.main)}${full ? row('Completarlo al 100%', full) : ''}${h !== null ? row('Tus horas', h, 'you', '') : ''}</div>`
+      + `<p class="src">Media aproximada de los jugadores (HowLongToBeat).</p></div>`;
+  }
+  const T = [['Desarrollo', cr.dev], ['Distribución', cr.pub], ['Dirección', cr.dir], ['Música', cr.music]].filter(([, v]) => txt(v));
+  const tech = T.length ? `<div><h3>Ficha técnica</h3><dl class="tech">${T.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>` : '';
+  return dur || tech ? `<div class="band"><div class="wrap gdet${dur && tech ? '' : ' one'}">${dur}${tech}</div></div>` : '';
+};
+/* tu partida: campos opcionales, solo aparecen si están rellenos */
+const myPlay = g => {
+  const team = Array.isArray(g.team) ? g.team.filter(p => p && txt(p.name)).slice(0, 6) : [];
+  const tro = g.trophies && num(g.trophies.got) !== null && num(g.trophies.total) ? g.trophies : null;
+  const items = [
+    txt(g.favorite) ? `<div><span class="lbl">Personaje favorito</span><b>${esc(g.favorite)}</b></div>` : '',
+    txt(g.club) ? `<div><span class="lbl">Club en el modo Carrera</span><b>${esc(g.club)}</b></div>` : '',
+    tro ? `<div><span class="lbl">Trofeos</span><b>${tro.got} de ${tro.total}</b><span class="tbar"><i style="width:${Math.min(100, tro.got / tro.total * 100).toFixed(1)}%"></i></span></div>` : ''
+  ].join('');
+  return (items ? `<div class="mypl">${items}</div>` : '')
+    + (team.length ? `<div class="team"><span class="lbl">Tu equipo</span><div class="tm">${team.map(p => `<figure>${sprite(p) ? `<img src="${esc(sprite(p))}" alt="" loading="lazy">` : ''}<figcaption>${esc(p.name)}</figcaption></figure>`).join('')}</div></div>` : '')
+    + (txt(g.moment) ? `<blockquote class="moment"><span class="lbl">Momento favorito</span>${esc(g.moment)}</blockquote>` : '')
+    + (txt(g.note) ? `<blockquote class="review"><span class="lbl">Qué te pareció</span>${esc(g.note)}</blockquote>` : '');
+};
 let lastList = 'coleccion';
 const renderGame = g => {
   const el = $('#v-juego'), m = medalOf(g), r = num(g.rating), h = num(g.hours);
@@ -404,12 +475,15 @@ const renderGame = g => {
     + (logo ? `<img class="glogo" src="${esc(logo)}" alt="${esc(g.title)}">` : '<span></span>') + `</div></div></header>`
     + `<div class="band"><div class="wrap gmain"><div class="gcover">${card(g)}</div><div class="ginfo">`
     + `<p class="kick">${esc([g.saga, g.studio].filter(Boolean).join(' · '))}</p><h2>${esc(g.title)}</h2>`
-    + `<div class="gchips">${chip('Jugado en', num(g.played))}${chip('Plataforma', g.platform)}${chip('Género', g.genre)}${chip('Lanzamiento', num(g.released))}</div>`
-    + `<div class="mine"><div class="ring" style="--p:${r === null ? 0 : r * 10}"><i>${r === null ? '—' : fmt(r)}<small>${r === null ? 'sin nota' : 'de 10'}</small></i></div>`
+    + (txt(g.synopsis) ? `<p class="syn">${esc(g.synopsis)}</p>` : '')
+    + `<div class="gchips">${chip('Jugado en', num(g.played))}${chip('Empezado', ym(g.started))}${chip('Terminado', ym(g.finished))}${chip('Plataforma', g.platform)}${chip('Género', g.genre)}${chip('Lanzamiento', num(g.released))}</div>`
+    + `<div class="mine"><div class="ring" style="--p:${r === null ? 0 : r * 10}" title="Tu nota"><i>${r === null ? '—' : fmt(r)}<small>${r === null ? 'tu nota' : 'de 10'}</small></i></div>`
+    + (num(g.mc) !== null ? `<div class="mc"><span class="mcb ${mcClass(g.mc)}">${num(g.mc)}</span><span><span class="lbl">Metacritic</span><b class="sm2">${esc(g.mc_platform || '')}</b></span></div>` : '')
     + `<div><span class="lbl">Logro</span><div class="mmed">${m ? `<span class="medal m-${m}">${ICON[m]}</span>` : ''}<b>${m ? MEDAL[m] : '—'}</b></div></div>`
     + `<div><span class="lbl">Horas jugadas</span><b>${h === null ? '—' : h.toLocaleString('es-ES')}</b></div></div>`
-    + (g.note ? `<blockquote>${esc(g.note)}</blockquote>` : `<p class="empty">Todavía no hay reseña de este juego.</p>`)
+    + myPlay(g)
     + `</div></div></div>`
+    + details(g)
     + (box || sib.length ? `<div class="band"><div class="wrap gsec${box && sib.length ? '' : ' one'}">`
       + (box ? `<div class="gbox"><h3>Caja original</h3><img src="${esc(box)}" alt="Caja de ${esc(g.title)}" loading="lazy"><p>${esc(g.platform || '')}</p></div>` : '')
       + (sib.length ? `<div><h3>Más de ${esc(g.saga)}</h3><div class="shelf">${sib.map(slot).join('')}</div></div>` : '') + `</div></div>` : '')

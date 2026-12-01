@@ -13,3 +13,7 @@ Preferencias: portadas oficiales (nunca fotos propias), nada de etiquetas físic
 
 ## Fondo
 Vídeos en bucle de MoeWalls en `bg/<id>-1080.mp4`, `bg/<id>-720.mp4` y `bg/<id>-poster.jpg`. El activo se elige en la constante `BG` de index.html (y el `<link rel=preload>` del head). Disponibles: `irithyll` (Irithyll of the Boreal Valley, Dark Souls III; activo) y `knight` (Fantasy Knight Ruined Blade). Comprimidos con ffmpeg (libx264, crf 27-29, 30 fps, sin audio).
+
+## Información de la ficha
+- Automática (la relleno yo): `synopsis` (2 frases en español, datos comprobados), `mc` + `mc_platform` (Metacritic de la plataforma en que jugó, sacado de la ficha de Wikipedia), `hltb` `{main, full}` en horas (HowLongToBeat; no en deportivos ni battle royale), `credits` `{dev, pub, dir, music}` (infobox de Wikipedia, máx. 3 nombres).
+- Del usuario, todos opcionales y ocultos si están vacíos: `played` (año; alimenta el filtro por año), `started`/`finished` ("AAAA-MM"), `rating`, `medal`, `hours`, `note`, `favorite`, `team` ([{name, dex}] para Pokémon: sprites oficiales de PokeAPI por nº de Pokédex), `club` (modo Carrera), `moment`, `trophies` {got, total}.
