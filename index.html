@@ -270,7 +270,7 @@ const justify = (list, W) => {
     const a = ar(g), hWith = (W - gap * row.length) / (sum + a);
     if (hWith < target && row.length) {
       const hWithout = (W - gap * (row.length - 1)) / sum;
-      if (hWithout / target < target / hWith && hWithout <= target * 1.4) { rows.push([row, hWithout]); row = [g]; sum = a; continue; }
+      if (hWithout / target < target / hWith && hWithout <= target * (phone ? 1.25 : 1.4)) { rows.push([row, hWithout]); row = [g]; sum = a; continue; }
       row.push(g); rows.push([row, hWith]); row = []; sum = 0; continue;
     }
     row.push(g); sum += a;
