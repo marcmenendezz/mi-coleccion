@@ -12,7 +12,7 @@
 <title>Biblioteca de juegos</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" as="image" href="bg/poster.jpg">
+<link rel="preload" as="image" href="bg/irithyll-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 img{max-width:100%}
 button{font:inherit;color:inherit}
-#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#1c2e2e url(bg/poster.jpg) center/cover no-repeat}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#1a2430 center/cover no-repeat}
 #scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(3 9 9/.78) 0,rgb(3 9 9/.5) 30%,rgb(3 9 9/.46) 70%,rgb(3 9 9/.72) 100%)}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -52,17 +52,13 @@ main .band{padding-block:24px 56px}
 .mini select:hover{color:var(--ink)}
 .mini select option{background:var(--bg2);color:var(--ink)}
 .notice{color:var(--mute);margin:24px 0}
-.grid{display:flex;flex-direction:column;gap:44px}
-.jrow{display:flex;align-items:flex-start}
-.jrow .slot{flex:0 0 auto}
-.ghostrow{flex-wrap:wrap;gap:28px}
-.ghostrow .slot{width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:44px 28px}
 .slot{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .slot:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
 .cap{display:block;margin-top:14px;text-shadow:0 1px 6px rgb(0 0 0/.85)}
 .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:17px;line-height:1.3}
 .cap small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-.card{--edge:rgb(255 255 255/.18);position:relative;display:block;aspect-ratio:var(--ar,.714);border-radius:8px;overflow:hidden;background:#152322;box-shadow:0 0 0 1px var(--edge),0 22px 38px -16px rgb(0 0 0/.85),0 6px 14px -6px rgb(0 0 0/.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card{--edge:rgb(255 255 255/.18);position:relative;display:block;aspect-ratio:var(--ar,.75);border-radius:8px;overflow:hidden;background:#152322;box-shadow:0 0 0 1px var(--edge),0 22px 38px -16px rgb(0 0 0/.85),0 6px 14px -6px rgb(0 0 0/.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .slot:hover .card,.slot:focus-visible .card{transform:translateY(-6px) scale(1.015);box-shadow:0 0 0 1px var(--edge),0 34px 50px -18px rgb(0 0 0/.9),0 8px 18px -6px rgb(0 0 0/.6)}
 .f-ps{--edge:rgb(90 130 255/.42)}
 .f-nin{--edge:rgb(255 90 105/.38)}
@@ -86,7 +82,7 @@ main .band{padding-block:24px 56px}
 .sc b{font:700 30px/1 Unbounded,sans-serif;color:var(--ink);margin-right:6px}
 .sm{margin:6px 0 0;color:var(--dim);font-size:15px}
 .shelf{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 16px}
-.shelf .slot{flex:0 0 auto;scroll-snap-align:start}
+.shelf .slot{flex:0 0 190px;scroll-snap-align:start}
 .shelf .cap b{font-size:15px}
 .stats{background:var(--panel);border-radius:18px;padding:clamp(20px,3vw,36px)}
 .st-head h2{font-size:clamp(26px,3.4vw,40px);max-width:22ch}
@@ -103,7 +99,7 @@ main .band{padding-block:24px 56px}
 .yc{display:flex;flex-direction:column;align-items:center;gap:6px;width:46px}
 .yc .yn{font-weight:700;font-size:13px;color:var(--mute)}
 .stk{display:flex;flex-direction:column-reverse;gap:4px}
-.th{display:block;width:36px;aspect-ratio:var(--ar,.714);border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
+.th{display:block;width:36px;aspect-ratio:3/4;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
 .th:hover{box-shadow:0 0 0 2px var(--acc)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th .tph{display:block;width:100%;height:100%;background:hsl(var(--h) 45% 32%)}
@@ -143,7 +139,7 @@ blockquote{margin:24px 0 0;padding-left:16px;border-left:2px solid var(--line);f
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:30px}
 @media(max-width:900px){.bars{grid-template-columns:1fr}.saga{grid-template-columns:1fr;gap:14px;padding:20px}}
 @media(max-width:600px){
-.grid{gap:28px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
 .card{border-radius:6px}
 .cap{margin-top:10px}
 .cap b{font-size:14px}
@@ -151,6 +147,7 @@ blockquote{margin:24px 0 0;padding-left:16px;border-left:2px solid var(--line);f
 .medal{width:24px;height:24px;top:6px;right:6px;font-size:9px}
 .medal svg{width:14px;height:14px}
 .shelf{gap:14px}
+.shelf .slot{flex-basis:136px}
 .shelf .cap b{font-size:13px}
 dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
 .det{grid-template-columns:1fr;gap:26px;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px))}
@@ -163,7 +160,7 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius
 </style>
 </head>
 <body>
-<div id="scene" aria-hidden="true"><video id="bgv" muted loop playsinline preload="auto" poster="bg/poster.jpg"></video></div>
+<div id="scene" aria-hidden="true"><video id="bgv" muted loop playsinline preload="auto"></video></div>
 
 <header class="band top">
   <div class="wrap">
@@ -197,7 +194,7 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius
   <section class="band" id="v-estadisticas" hidden><div class="wrap stats" id="stats"></div></section>
 </main>
 
-<footer class="band"><div class="wrap">Fondo animado: <a href="https://moewalls.com/fantasy/fantasy-knight-ruined-blade-live-wallpaper/" rel="noopener">Fantasy Knight Ruined Blade</a>, de MoeWalls.</div></footer>
+<footer class="band"><div class="wrap" id="credit"></div></footer>
 
 <dialog id="dlg" aria-label="Ficha del juego"><div class="dbg" id="dbg"></div><div class="det" id="det"></div></dialog>
 
@@ -217,7 +214,11 @@ const yearOf = g => num(g.played);
 const medalOf = g => MEDAL[g.medal] ? g.medal : '';
 const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const fam = p => /\bps\d?\b|playstation/i.test(p) ? 'ps' : /switch|\bds\b|3ds|wii|nintendo|n64|game ?boy|gamecube/i.test(p) ? 'nin' : /\bpc\b|steam|emul/i.test(p) ? 'pc' : 'x';
-const src = g => /^[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(g.cover || '') ? 'covers/' + g.cover : '';
+/* en la colección se usa el recorte 3:4 (thumb); en la ficha, la portada completa (cover) */
+const src = (g, full) => {
+  const t = !full && /^c\/[a-z0-9-]+\.jpg$/.test(g.thumb || '') ? g.thumb : g.cover;
+  return /^(c\/)?[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(t || '') ? 'covers/' + t : '';
+};
 const ar = g => { const a = num(g.ar); return a && a > 0.3 && a < 3 ? a : 0.714; };
 const ICON = {
   platino:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M9 20h6M10 16h4v4h-4z"/></svg>',
@@ -225,19 +226,19 @@ const ICON = {
   '100':'100'
 };
 
-const card = g => {
-  const s = src(g), m = medalOf(g);
-  return `<span class="card f-${fam(g.platform || '')}" style="--ar:${ar(g)}">`
+const card = (g, full) => {
+  const s = src(g, full), m = medalOf(g);
+  return `<span class="card f-${fam(g.platform || '')}"${full ? ` style="--ar:${ar(g)}"` : ''}>`
     + `<span class="ph" style="--h:${hue(g.title)}">${esc(g.title)}</span>`
     + (s ? `<img class="bd" src="${esc(s)}" alt="" loading="lazy"><img class="cv" src="${esc(s)}" alt="${esc(g.title)}" loading="lazy">` : '')
     + (m ? `<span class="medal m-${m}" title="${MEDAL[m]}">${ICON[m]}</span>` : '')
     + `</span>`;
 };
 const meta = g => [yearOf(g), g.platform, num(g.rating) !== null ? `★ ${fmt(g.rating)}` : ''].filter(Boolean).join(' · ');
-const slot = (g, w) => `<button class="slot" type="button" data-id="${esc(g.id)}"${w ? ` style="width:${w}px"` : ''}>${card(g)}<span class="cap"><b>${esc(g.title)}</b><small>${esc(meta(g))}</small></span></button>`;
+const slot = g => `<button class="slot" type="button" data-id="${esc(g.id)}">${card(g)}<span class="cap"><b>${esc(g.title)}</b><small>${esc(meta(g))}</small></span></button>`;
 const wire = root => root.querySelectorAll('img.cv').forEach(img => {
   const c = img.closest('.card');
-  const fit = () => { const r = img.naturalWidth / img.naturalHeight, want = parseFloat(c.style.getPropertyValue('--ar')) || 0.714; if (r && Math.abs(r / want - 1) > 0.06) c.classList.add('wide'); };
+  const fit = () => { const r = img.naturalWidth / img.naturalHeight, want = parseFloat(c.style.getPropertyValue('--ar')) || 0.75; if (r && Math.abs(r / want - 1) > 0.06) c.classList.add('wide'); };
   img.complete && img.naturalWidth ? fit() : img.addEventListener('load', fit, {once:true});
   img.addEventListener('error', () => c.classList.add('broken'), {once:true});
 });
@@ -261,27 +262,9 @@ const renderHeader = () => {
     `${games.length} ${games.length === 1 ? 'juego jugado' : 'juegos jugados'} · ${sagas} ${sagas === 1 ? 'saga' : 'sagas'}`;
 };
 
-/* vitrina: cada fila a la misma altura, cada caja con la forma real de su portada */
-const justify = (list, W) => {
-  const phone = W < 560, gap = phone ? 14 : 28, target = phone ? 230 : Math.min(360, Math.max(240, W * 0.27));
-  const rows = [];
-  let row = [], sum = 0;
-  for (const g of list) {
-    const a = ar(g), hWith = (W - gap * row.length) / (sum + a);
-    if (hWith < target && row.length) {
-      const hWithout = (W - gap * (row.length - 1)) / sum;
-      if (hWithout / target < target / hWith && hWithout <= target * (phone ? 1.25 : 1.4)) { rows.push([row, hWithout]); row = [g]; sum = a; continue; }
-      row.push(g); rows.push([row, hWith]); row = []; sum = 0; continue;
-    }
-    row.push(g); sum += a;
-  }
-  if (row.length) rows.push([row, Math.min(target, (W - gap * (row.length - 1)) / sum)]);
-  return {rows, gap};
-};
-
 const renderGrid = () => {
   const grid = $('#grid');
-  if (!S.loaded) { grid.innerHTML = '<div class="jrow ghostrow">' + Array.from({length: 8}, () => '<div class="slot ghostc"><span class="card"></span><span class="cap"><b>&nbsp;</b></span></div>').join('') + '</div>'; return; }
+  if (!S.loaded) { grid.innerHTML = Array.from({length: 10}, () => '<div class="slot ghostc"><span class="card"></span><span class="cap"><b>&nbsp;</b></span></div>').join(''); return; }
   if (S.failed || !games.length) { grid.innerHTML = `<p class="notice">${S.failed ? 'Revisa la conexión y vuelve a cargar la página.' : 'Aún no hay juegos en la colección.'}</p>`; $('#count').textContent = ''; return; }
   const years = [...new Set(games.map(yearOf).filter(Boolean))].sort((a, b) => b - a);
   const keep = fYear.value || store('mc-year') || '';
@@ -290,18 +273,9 @@ const renderGrid = () => {
   fYear.parentElement.hidden = !years.length;
   const list = sorted(games.filter(g => !fYear.value || yearOf(g) === +fYear.value));
   $('#count').textContent = fYear.value ? `${list.length} de ${games.length} en ${fYear.value}` : `${games.length} ${games.length === 1 ? 'juego' : 'juegos'}`;
-  const W = grid.clientWidth;
-  if (!W) { grid.innerHTML = ''; return; }
-  const {rows, gap} = justify(list, W);
-  grid.innerHTML = rows.map(([r, h]) => `<div class="jrow" style="gap:${gap}px">${r.map(g => slot(g, Math.floor(h * ar(g) * 100) / 100)).join('')}</div>`).join('');
+  grid.innerHTML = list.map(slot).join('');
   wire(grid);
 };
-let gridW = 0;
-new ResizeObserver(() => {
-  const w = $('#grid').clientWidth;
-  if (!w) { gridW = 0; return; }
-  if (Math.abs(w - gridW) > 1) { gridW = w; if (S.loaded) renderGrid(); }
-}).observe($('#grid'));
 
 const renderSagas = () => {
   const el = $('#sagas');
@@ -309,14 +283,13 @@ const renderSagas = () => {
   const m = new Map();
   games.forEach(g => { const k = g.saga || 'Sin saga'; if (!m.has(k)) m.set(k, []); m.get(k).push(g); });
   const groups = [...m].sort((a, b) => (a[0] === 'Sin saga') - (b[0] === 'Sin saga') || b[1].length - a[1].length || a[0].localeCompare(b[0], 'es'));
-  const sh = innerWidth < 600 ? 170 : 250;
   el.innerHTML = groups.map(([name, list]) => {
     list.sort((a, b) => (num(a.released) || 0) - (num(b.released) || 0));
     const ys = list.map(g => num(g.released)).filter(Boolean), lo = Math.min(...ys), hi = Math.max(...ys);
     const rated = list.filter(g => num(g.rating) !== null), plat = list.filter(g => g.medal === 'platino').length;
     const extra = [ys.length ? (lo === hi ? `Lanzado en ${lo}` : `Lanzados entre ${lo} y ${hi}`) : '', rated.length ? `Nota media ${fmt(rated.reduce((s, g) => s + g.rating, 0) / rated.length)}` : '', plat ? `${plat} ${plat === 1 ? 'platino' : 'platinos'}` : ''].filter(Boolean);
     return `<article class="saga"><header><h2>${esc(name)}</h2><p class="sc"><b>${list.length}</b>${list.length === 1 ? 'juego' : 'juegos'}</p>${extra.map(x => `<p class="sm">${esc(x)}</p>`).join('')}</header>`
-      + `<div class="shelf">${list.map(g => slot(g, Math.floor(sh * ar(g)))).join('')}</div></article>`;
+      + `<div class="shelf">${list.map(g => slot(g)).join('')}</div></article>`;
   }).join('');
   wire(el);
 };
@@ -363,7 +336,7 @@ const renderStats = () => {
       list.sort((a, b) => (num(a.released) || 0) - (num(b.released) || 0));
       cols.push(`<div class="yc"><span class="yn">${list.length}</span><div class="stk">${list.map(g => {
         const s = src(g);
-        return `<button class="th" type="button" data-id="${esc(g.id)}" title="${esc(g.title)}" style="--ar:${ar(g)}">${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<span class="tph" style="--h:${hue(g.title)}"></span>`}</button>`;
+        return `<button class="th" type="button" data-id="${esc(g.id)}" title="${esc(g.title)}">${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<span class="tph" style="--h:${hue(g.title)}"></span>`}</button>`;
       }).join('')}</div><span class="yl">${y}</span></div>`);
     }
   }
@@ -387,7 +360,7 @@ const openDetail = id => {
   if (!g) return;
   const m = medalOf(g), r = num(g.rating), h = num(g.hours), s = src(g);
   $('#dbg').innerHTML = s ? `<img src="${esc(s)}" alt="">` : '';
-  $('#det').innerHTML = `<div class="big">${card(g)}</div><div class="info">`
+  $('#det').innerHTML = `<div class="big">${card(g, true)}</div><div class="info">`
     + `<p class="kick">${esc([g.saga, g.studio].filter(Boolean).join(' · '))}</p><h2>${esc(g.title)}</h2>`
     + `<dl class="facts">${fact('Jugado en', num(g.played))}${fact('Plataforma', g.platform)}${fact('Género', g.genre)}${fact('Lanzamiento', num(g.released))}</dl>`
     + `<div class="mine"><div><span class="lbl">Tu nota</span><b class="score">${r === null ? '—' : fmt(r)}</b>${r === null ? '' : '<small>/10</small>'}</div>`
@@ -419,10 +392,15 @@ route();
 render();
 
 /* fondo animado: vídeo en bucle; se pausa al salir de la pestaña */
+/* para volver al caballero: {id: 'knight', name: 'Fantasy Knight Ruined Blade', url: 'https://moewalls.com/fantasy/fantasy-knight-ruined-blade-live-wallpaper/'} (y cambiar el preload del head) */
+const BG = {id: 'irithyll', name: 'Irithyll of the Boreal Valley (Dark Souls III)', url: 'https://moewalls.com/fantasy/irithyll-of-the-boreal-valley-dark-souls-3-2-live-wallpaper/'};
 const bgv = $('#bgv');
+$('#scene').style.backgroundImage = `url(bg/${BG.id}-poster.jpg)`;
+bgv.poster = `bg/${BG.id}-poster.jpg`;
+$('#credit').innerHTML = `Fondo animado: <a href="${BG.url}" rel="noopener">${esc(BG.name)}</a>, de MoeWalls.`;
 if (!RM) {
   const slow = navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''));
-  bgv.src = slow ? 'bg/bg-720.mp4' : 'bg/bg-1080.mp4';
+  bgv.src = `bg/${BG.id}-${slow ? 720 : 1080}.mp4`;
   const play = () => { const p = bgv.play(); if (p) p.catch(() => {}); };
   play();
   document.addEventListener('visibilitychange', () => { document.hidden ? bgv.pause() : play(); });
