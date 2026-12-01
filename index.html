@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mi Colección">
-<title>Mi Colección</title>
+<meta name="apple-mobile-web-app-title" content="Biblioteca">
+<title>Biblioteca de juegos</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,13 +48,17 @@ main .band{padding-block:20px calc(72px + env(safe-area-inset-bottom,0px))}
 .mini select:hover{color:var(--mute)}
 .mini select option{background:var(--bg2);color:var(--ink)}
 .notice{color:var(--mute);grid-column:1/-1;margin:24px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:30px 22px}
+.grid{display:flex;flex-direction:column;gap:30px}
+.jrow{display:flex;align-items:flex-start}
+.jrow .slot{flex:0 0 auto}
+.ghostrow{flex-wrap:wrap;gap:20px}
+.ghostrow .slot{width:150px}
 .slot{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .slot:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
 .cap{display:block;margin-top:12px}
 .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:15px;line-height:1.3}
 .cap small{display:block;color:var(--dim);font-size:13px;margin-top:3px}
-.card{--mx:30%;--my:12%;--rx:0deg;--ry:0deg;--px:50%;--py:50%;--fo:.1;--go:.38;--edge:rgb(255 255 255/.16);position:relative;display:block;aspect-ratio:5/7;border-radius:10px;overflow:hidden;background:#1b1a22;isolation:isolate;transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px var(--edge),0 8px 22px -12px var(--edge),0 16px 24px -18px #000}
+.card{--mx:30%;--my:12%;--rx:0deg;--ry:0deg;--px:50%;--py:50%;--fo:.1;--go:.38;--edge:rgb(255 255 255/.16);position:relative;display:block;aspect-ratio:var(--ar,.714);border-radius:10px;overflow:hidden;background:#1b1a22;isolation:isolate;transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px var(--edge),0 8px 22px -12px var(--edge),0 16px 24px -18px #000}
 .card.on{transition:transform .08s linear;--go:.85}
 .f-ps{--edge:rgb(80 120 255/.4)}
 .f-nin{--edge:rgb(255 80 95/.36)}
@@ -87,7 +91,7 @@ main .band{padding-block:20px calc(72px + env(safe-area-inset-bottom,0px))}
 .sc b{font:700 30px/1 Unbounded,sans-serif;color:var(--ink);margin-right:6px}
 .sm{margin:6px 0 0;color:var(--dim);font-size:15px}
 .shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px}
-.shelf .slot{flex:0 0 132px;scroll-snap-align:start}
+.shelf .slot{flex:0 0 auto;scroll-snap-align:start}
 .st-head h2{font-size:clamp(26px,3.4vw,40px);max-width:22ch}
 .st-head p{color:var(--mute);margin:12px 0 0;max-width:60ch}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:20px 24px;margin:32px 0 8px;padding-block:22px;border-block:1px solid var(--line)}
@@ -102,7 +106,7 @@ main .band{padding-block:20px calc(72px + env(safe-area-inset-bottom,0px))}
 .yc{display:flex;flex-direction:column;align-items:center;gap:6px;width:46px}
 .yc .yn{font-weight:700;font-size:13px;color:var(--mute)}
 .stk{display:flex;flex-direction:column-reverse;gap:4px}
-.th{display:block;width:36px;aspect-ratio:5/7;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
+.th{display:block;width:36px;aspect-ratio:var(--ar,.714);border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
 .th:hover{box-shadow:0 0 0 2px var(--acc)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th .tph{display:block;width:100%;height:100%;background:hsl(var(--h) 45% 32%)}
@@ -131,7 +135,8 @@ dialog::backdrop{background:rgb(3 8 7/.84)}
 .f3{animation-duration:140s}
 @keyframes drift{to{transform:translateX(-1600px)}}
 .det{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;padding:32px}
-.big .card{border-radius:14px;touch-action:pan-y}
+.big{display:flex;justify-content:center;align-items:flex-start}
+.big .card{border-radius:14px;touch-action:pan-y;width:min(100%,calc(60vh * var(--ar,.714)))}
 .kick{margin:0 0 8px;color:var(--mute);font-weight:600}
 .info h2{font-size:clamp(26px,3vw,36px)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:24px 0 0}
@@ -147,16 +152,16 @@ blockquote{margin:22px 0 0;padding-left:16px;border-left:2px solid var(--line);c
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
 @media(max-width:900px){.bars{grid-template-columns:1fr}.saga{grid-template-columns:1fr;gap:14px}}
 @media(max-width:600px){
-.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+.grid{gap:20px}
 .card{border-radius:7px}
 .cap{margin-top:8px}
 .cap b{font-size:13px}
 .medal{width:22px;height:22px;top:5px;right:5px;font-size:9px}
 .medal svg{width:13px;height:13px}
-.shelf .slot{flex-basis:108px}
+.shelf{gap:12px}
 dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
 .det{grid-template-columns:1fr;gap:24px;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
-.big{width:min(64vw,280px);margin-inline:auto}
+.big{width:min(76vw,300px);margin-inline:auto}
 .mine{padding:14px;gap:10px}
 .mine b{font-size:18px}
 .mine .score{font-size:28px}
@@ -174,7 +179,7 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius
 
 <header class="band top">
   <div class="wrap">
-    <h1>Mi Colección</h1>
+    <h1>Biblioteca de juegos</h1>
     <p class="sub" id="sub">Cargando tu colección…</p>
     <nav class="tabs" aria-label="Secciones">
       <a href="#coleccion">Colección</a>
@@ -229,9 +234,10 @@ const ICON = {
   '100':'100'
 };
 
+const ar = g => { const a = num(g.ar); return a && a > 0.3 && a < 3 ? a : 0.714; };
 const card = g => {
   const s = src(g), m = medalOf(g);
-  return `<span class="card r-${m || 'base'} f-${fam(g.platform || '')}">`
+  return `<span class="card r-${m || 'base'} f-${fam(g.platform || '')}" style="--ar:${ar(g)}">`
     + `<span class="ph" style="--h:${hue(g.title)}">${esc(g.title)}</span>`
     + (s ? `<img class="bd" src="${esc(s)}" alt="" loading="lazy"><img class="cv" src="${esc(s)}" alt="${esc(g.title)}" loading="lazy">` : '')
     + `<span class="foil"></span><span class="glare"></span>`
@@ -239,10 +245,10 @@ const card = g => {
     + `</span>`;
 };
 const meta = g => [yearOf(g), g.platform].filter(Boolean).join(' · ');
-const slot = g => `<button class="slot" type="button" data-id="${esc(g.id)}">${card(g)}<span class="cap"><b>${esc(g.title)}</b><small>${esc(meta(g))}</small></span></button>`;
+const slot = (g, w) => `<button class="slot" type="button" data-id="${esc(g.id)}"${w ? ` style="width:${w}px"` : ''}>${card(g)}<span class="cap"><b>${esc(g.title)}</b><small>${esc(meta(g))}</small></span></button>`;
 const wire = root => root.querySelectorAll('img.cv').forEach(img => {
   const c = img.closest('.card');
-  const fit = () => { const r = img.naturalWidth / img.naturalHeight; if (r && Math.abs(r / 0.714 - 1) > 0.12) c.classList.add('wide'); };
+  const fit = () => { const r = img.naturalWidth / img.naturalHeight, want = parseFloat(c.style.getPropertyValue('--ar')) || 0.714; if (r && Math.abs(r / want - 1) > 0.06) c.classList.add('wide'); };
   img.complete && img.naturalWidth ? fit() : img.addEventListener('load', fit, {once:true});
   img.addEventListener('error', () => c.classList.add('broken'), {once:true});
 });
@@ -268,7 +274,7 @@ const renderHeader = () => {
 
 const renderGrid = () => {
   const grid = $('#grid');
-  if (!S.loaded) { grid.innerHTML = Array.from({length: 12}, () => '<div class="slot ghostc"><span class="card"></span><span class="cap"><b>&nbsp;</b></span></div>').join(''); return; }
+  if (!S.loaded) { grid.innerHTML = '<div class="jrow ghostrow">' + Array.from({length: 12}, () => '<div class="slot ghostc"><span class="card"></span><span class="cap"><b>&nbsp;</b></span></div>').join('') + '</div>'; return; }
   if (S.failed || !games.length) { grid.innerHTML = `<p class="notice">${S.failed ? 'Revisa la conexión y vuelve a cargar la página.' : 'Aún no hay juegos en la colección.'}</p>`; $('#count').textContent = ''; return; }
   const years = [...new Set(games.map(yearOf).filter(Boolean))].sort((a, b) => b - a);
   const keep = fYear.value || store('mc-year') || '';
@@ -277,9 +283,31 @@ const renderGrid = () => {
   fYear.parentElement.hidden = !years.length;
   const list = sorted(games.filter(g => !fYear.value || yearOf(g) === +fYear.value));
   $('#count').textContent = fYear.value ? `${list.length} de ${games.length} en ${fYear.value}` : `${games.length} ${games.length === 1 ? 'juego' : 'juegos'}`;
-  grid.innerHTML = list.map(slot).join('');
+  const W = grid.clientWidth;
+  if (!W) { grid.innerHTML = ''; return; }
+  /* vitrina: cada fila a la misma altura, cada caja con la forma de su portada */
+  const phone = W < 560, gap = phone ? 12 : 20, target = phone ? 150 : Math.min(260, Math.max(190, W * 0.2));
+  const rows = [];
+  let row = [], sum = 0;
+  for (const g of list) {
+    const a = ar(g), hWith = (W - gap * row.length) / (sum + a);
+    if (hWith < target && row.length) {
+      const hWithout = (W - gap * (row.length - 1)) / sum;
+      if (hWithout / target < target / hWith && hWithout <= target * 1.4) { rows.push([row, hWithout]); row = [g]; sum = a; continue; }
+      row.push(g); rows.push([row, hWith]); row = []; sum = 0; continue;
+    }
+    row.push(g); sum += a;
+  }
+  if (row.length) rows.push([row, Math.min(target, (W - gap * (row.length - 1)) / sum)]);
+  grid.innerHTML = rows.map(([r, h]) => `<div class="jrow" style="gap:${gap}px">${r.map(g => slot(g, Math.floor(h * ar(g) * 100) / 100)).join('')}</div>`).join('');
   wire(grid);
 };
+let gridW = 0;
+new ResizeObserver(() => {
+  const w = $('#grid').clientWidth;
+  if (!w) { gridW = 0; return; }
+  if (Math.abs(w - gridW) > 1) { gridW = w; if (S.loaded) renderGrid(); }
+}).observe($('#grid'));
 
 const renderSagas = () => {
   const el = $('#sagas');
@@ -293,7 +321,7 @@ const renderSagas = () => {
     const rated = list.filter(g => num(g.rating) !== null), plat = list.filter(g => g.medal === 'platino').length;
     const extra = [ys.length ? (lo === hi ? `Lanzado en ${lo}` : `Lanzados entre ${lo} y ${hi}`) : '', rated.length ? `Nota media ${fmt(rated.reduce((s, g) => s + g.rating, 0) / rated.length)}` : '', plat ? `${plat} ${plat === 1 ? 'platino' : 'platinos'}` : ''].filter(Boolean);
     return `<article class="saga"><header><h2>${esc(name)}</h2><p class="sc"><b>${list.length}</b>${list.length === 1 ? 'juego' : 'juegos'}</p>${extra.map(x => `<p class="sm">${esc(x)}</p>`).join('')}</header>`
-      + `<div class="shelf">${list.map(slot).join('')}</div></article>`;
+      + `<div class="shelf">${list.map(g => slot(g, Math.floor((innerWidth < 600 ? 150 : 200) * ar(g)))).join('')}</div></article>`;
   }).join('');
   wire(el);
 };
@@ -340,7 +368,7 @@ const renderStats = () => {
       list.sort((a, b) => (num(a.released) || 0) - (num(b.released) || 0));
       cols.push(`<div class="yc"><span class="yn">${list.length}</span><div class="stk">${list.map(g => {
         const s = src(g);
-        return `<button class="th" type="button" data-id="${esc(g.id)}" title="${esc(g.title)}">${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<span class="tph" style="--h:${hue(g.title)}"></span>`}</button>`;
+        return `<button class="th" type="button" data-id="${esc(g.id)}" title="${esc(g.title)}" style="--ar:${ar(g)}">${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<span class="tph" style="--h:${hue(g.title)}"></span>`}</button>`;
       }).join('')}</div><span class="yl">${y}</span></div>`);
     }
   }
