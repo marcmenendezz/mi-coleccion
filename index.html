@@ -58,7 +58,7 @@ main .band{padding-block:24px 56px}
 .cap{display:block;margin-top:14px;text-shadow:0 1px 6px rgb(0 0 0/.85)}
 .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:17px;line-height:1.3}
 .cap small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-.card{--edge:rgb(255 255 255/.18);position:relative;display:block;aspect-ratio:var(--ar,.75);border-radius:8px;overflow:hidden;background:#152322;box-shadow:0 0 0 1px var(--edge),0 22px 38px -16px rgb(0 0 0/.85),0 6px 14px -6px rgb(0 0 0/.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card{--edge:rgb(255 255 255/.18);position:relative;display:block;aspect-ratio:var(--ar,.6667);border-radius:8px;overflow:hidden;background:#152322;box-shadow:0 0 0 1px var(--edge),0 22px 38px -16px rgb(0 0 0/.85),0 6px 14px -6px rgb(0 0 0/.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .slot:hover .card,.slot:focus-visible .card{transform:translateY(-6px) scale(1.015);box-shadow:0 0 0 1px var(--edge),0 34px 50px -18px rgb(0 0 0/.9),0 8px 18px -6px rgb(0 0 0/.6)}
 .f-ps{--edge:rgb(90 130 255/.42)}
 .f-nin{--edge:rgb(255 90 105/.38)}
@@ -99,7 +99,7 @@ main .band{padding-block:24px 56px}
 .yc{display:flex;flex-direction:column;align-items:center;gap:6px;width:46px}
 .yc .yn{font-weight:700;font-size:13px;color:var(--mute)}
 .stk{display:flex;flex-direction:column-reverse;gap:4px}
-.th{display:block;width:36px;aspect-ratio:3/4;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
+.th{display:block;width:36px;aspect-ratio:2/3;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg3);box-shadow:0 0 0 1px var(--line)}
 .th:hover{box-shadow:0 0 0 2px var(--acc)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th .tph{display:block;width:100%;height:100%;background:hsl(var(--h) 45% 32%)}
@@ -214,10 +214,10 @@ const yearOf = g => num(g.played);
 const medalOf = g => MEDAL[g.medal] ? g.medal : '';
 const hue = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const fam = p => /\bps\d?\b|playstation/i.test(p) ? 'ps' : /switch|\bds\b|3ds|wii|nintendo|n64|game ?boy|gamecube/i.test(p) ? 'nin' : /\bpc\b|steam|emul/i.test(p) ? 'pc' : 'x';
-/* en la colección se usa el recorte 3:4 (thumb); en la ficha, la portada completa (cover) */
+/* en la colección se usa la portada vertical 2:3 (thumb, covers/g/); en la ficha, la caja original completa (cover) */
 const src = (g, full) => {
-  const t = !full && /^c\/[a-z0-9-]+\.jpg$/.test(g.thumb || '') ? g.thumb : g.cover;
-  return /^(c\/)?[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(t || '') ? 'covers/' + t : '';
+  const t = !full && /^g\/[a-z0-9-]+\.jpg$/.test(g.thumb || '') ? g.thumb : g.cover;
+  return /^(g\/)?[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(t || '') ? 'covers/' + t : '';
 };
 const ar = g => { const a = num(g.ar); return a && a > 0.3 && a < 3 ? a : 0.714; };
 const ICON = {
@@ -238,7 +238,7 @@ const meta = g => [yearOf(g), g.platform, num(g.rating) !== null ? `★ ${fmt(g.
 const slot = g => `<button class="slot" type="button" data-id="${esc(g.id)}">${card(g)}<span class="cap"><b>${esc(g.title)}</b><small>${esc(meta(g))}</small></span></button>`;
 const wire = root => root.querySelectorAll('img.cv').forEach(img => {
   const c = img.closest('.card');
-  const fit = () => { const r = img.naturalWidth / img.naturalHeight, want = parseFloat(c.style.getPropertyValue('--ar')) || 0.75; if (r && Math.abs(r / want - 1) > 0.06) c.classList.add('wide'); };
+  const fit = () => { const r = img.naturalWidth / img.naturalHeight, want = parseFloat(c.style.getPropertyValue('--ar')) || 0.6667; if (r && Math.abs(r / want - 1) > 0.06) c.classList.add('wide'); };
   img.complete && img.naturalWidth ? fit() : img.addEventListener('load', fit, {once:true});
   img.addEventListener('error', () => c.classList.add('broken'), {once:true});
 });

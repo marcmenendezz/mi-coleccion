@@ -1,0 +1,106 @@
+{
+ "pokemon-platino": {
+  "fuente": "SteamGridDB",
+  "grid_id": 96269,
+  "url": "https://cdn2.steamgriddb.com/grid/293d4b3062d071218312a5eb322a3a47.png"
+ },
+ "pokemon-x": {
+  "fuente": "SteamGridDB",
+  "grid_id": 152069,
+  "url": "https://cdn2.steamgriddb.com/grid/db5b8809adfe08d1a09022ef03516cf0.png"
+ },
+ "pokemon-zafiro-alfa": {
+  "fuente": "SteamGridDB",
+  "grid_id": 426482,
+  "url": "https://cdn2.steamgriddb.com/grid/6e1a34658908ce6226a241fa577e3447.png"
+ },
+ "pokemon-sol": {
+  "fuente": "SteamGridDB",
+  "grid_id": 826669,
+  "url": "https://cdn2.steamgriddb.com/grid/edbe61d1b7d0745e9ec678463075e718.png"
+ },
+ "pokemon-ultrasol": {
+  "fuente": "SteamGridDB",
+  "grid_id": 646337,
+  "url": "https://cdn2.steamgriddb.com/grid/75bc0ce34f62a78d6c536c63329467b5.png"
+ },
+ "pokemon-espada": {
+  "fuente": "SteamGridDB",
+  "grid_id": 421517,
+  "url": "https://cdn2.steamgriddb.com/grid/7acceae20211015bbb1825f59a593858.png"
+ },
+ "pokemon-escarlata": {
+  "fuente": "SteamGridDB",
+  "grid_id": 397891,
+  "url": "https://cdn2.steamgriddb.com/grid/181426fbde5526374ea654b59c16577e.png"
+ },
+ "leyendas-pokemon-za": {
+  "fuente": "SteamGridDB",
+  "grid_id": 581909,
+  "url": "https://cdn2.steamgriddb.com/grid/e0a5caef34b7535c913610b035a2c9ab.png"
+ },
+ "zelda-ocarina-of-time": {
+  "fuente": "SteamGridDB",
+  "grid_id": 869601,
+  "url": "https://cdn2.steamgriddb.com/grid/2644a3967c43b879d262ec0d06de3801.png"
+ },
+ "fortnite": {
+  "fuente": "SteamGridDB",
+  "grid_id": 46611,
+  "url": "https://cdn2.steamgriddb.com/grid/6c4d541fc68d426aa028bc05f38164d1.png"
+ },
+ "fifa-17": {
+  "fuente": "SteamGridDB",
+  "grid_id": 80367,
+  "url": "https://cdn2.steamgriddb.com/grid/148e1a351df0faf5f92deaf4b271427e.png"
+ },
+ "fifa-18": {
+  "fuente": "SteamGridDB",
+  "grid_id": 49756,
+  "url": "https://cdn2.steamgriddb.com/grid/bc871eb3ba2d7ea24e7c1eca913f06cb.png"
+ },
+ "fifa-19": {
+  "fuente": "SteamGridDB",
+  "grid_id": 44344,
+  "url": "https://cdn2.steamgriddb.com/grid/0be0c89fca9642f6941b42a9d1922e19.png"
+ },
+ "fifa-20": {
+  "fuente": "SteamGridDB",
+  "grid_id": 668342,
+  "url": "https://cdn2.steamgriddb.com/grid/5aa004b88c9f52613465ea3e391965e5.png"
+ },
+ "fifa-21": {
+  "fuente": "SteamGridDB",
+  "grid_id": 106680,
+  "url": "https://cdn2.steamgriddb.com/grid/ac19070e144db79b32ac87b88e1d7b19.png"
+ },
+ "fifa-23": {
+  "fuente": "SteamGridDB",
+  "grid_id": 788214,
+  "url": "https://cdn2.steamgriddb.com/grid/75aead92f67d60ac66fcaca2c5ec2d9f.png"
+ },
+ "resident-evil-7": {
+  "fuente": "Steam (oficial)",
+  "archivo": "resident-evil-7.jpg"
+ },
+ "fifa-22": {
+  "fuente": "Steam (oficial)",
+  "archivo": "fifa-22.jpg"
+ },
+ "fc-24": {
+  "fuente": "Steam (oficial)",
+  "archivo": "fc-24.jpg"
+ },
+ "fc-25": {
+  "fuente": "Steam (oficial)",
+  "archivo": "fc-25.jpg"
+ },
+ "fc-26": {
+  "fuente": "Steam (oficial)",
+  "archivo": "fc-26.jpg"
+ },
+ "fc-27": {
+  "fuente": "Steam (oficial)",
+  "archivo": "fc-27.jpg"
+ }
+}
